@@ -17,7 +17,7 @@ const SELLER = [
       + "acting through its shareholders, who are duly authorized to sign and bind the Company, namely:",
     bold: ["LUCKY HOLDING - F.Z.E", "#46879", "13.10.2026", "12.10.2027", "100%"], indent: 36 },
   { text: "• Mr. Marc Glotser, nationality: Germany, holder of Passport number: C3FH45JJ0, holder of EID Number 784-1993-1252785-8, "
-      + "holding 100% ownership interest in the Company, has designated Mr. Daniyar Kussainov (pursuant to a valid Power of Attorney), "
+      + "holding 100% ownership interest in the Company, represented by Mr. Daniyar Kussainov (pursuant to a valid Power of Attorney), "
       + "nationality: Kazakhstan, holder of Passport number: N19034152, holder of EID Number 784-1987-6780796-3,",
     bold: ["Marc Glotser", "Germany", "C3FH45JJ0", "784-1993-1252785-8", "100% ownership interest", "Daniyar Kussainov",
       "Power of Attorney)", "Kazakhstan", "N19034152", "784-1987-6780796-3"], indent: 36 },

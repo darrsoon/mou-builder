@@ -946,3 +946,9 @@ NOBU Residences, Nouran Living, The Arthouse, The Row Saadiyat, The Source, Vida
 Алина: «This Agreement is entered into on the Date <дата>», Agreement и дата жирные. Во всех 10 шаблонах MOU
 «is signed and entered on the Date» → «is entered into on the Date» (scripts/fix-intro-entered-into.mjs, обычным шрифтом;
 «Agreement» и {{agreement_date}} и так были жирные). Проверено по начертанию во всех десяти. Эталон offplan-v2-template.md обновлён.
+
+## POA: «represented by» (03.12)
+
+Алина: «has designated Mr(s). Name Surname» → «represented by Mr(s). Name Surname». Код: core.js buildPartyBlock (все MOU и
+Commission), config.js LUCKY_HOLDING.partyBlock (Commission C3), make-c3.mjs; в шаблонах фраза была только у C3 1/2 (блок
+LUCKY HOLDING) — заменена scripts/fix-poa-represented-by.mjs обычным шрифтом.
