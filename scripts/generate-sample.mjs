@@ -51,6 +51,13 @@ const SCENARIOS = {
   "seller-agent-only": { buyerAgentEnabled: "No" },
   "buyer-deposit-only": { sellerDepositEnabled: "No" },
   "seller-deposit-only": { buyerDepositEnabled: "No" },
+  // обе стороны по доверенности: «represented by Mr(s). …» (Алина, 03.12.2026)
+  poa: {
+    sellers: [{ ...BASE.sellers[0], hasPoa: "Yes", poaSalutation: "Mr.", poaName: "Sergey Smirnov",
+      poaNationality: "Russian Federation", poaPassport: "733445566", poaHasEid: "Yes", poaEid: "784-1980-2345678-3" }],
+    buyers: [{ ...BASE.buyers[0], hasPoa: "Yes", poaSalutation: "Mrs.", poaName: "Elena Volkova",
+      poaNationality: "Kazakhstan", poaPassport: "N12345678" }],
+  },
 };
 
 const MORTGAGE = process.argv.includes("--mortgage");
