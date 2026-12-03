@@ -940,3 +940,9 @@ NOBU Residences, Nouran Living, The Arthouse, The Row Saadiyat, The Source, Vida
 У них MOU и Commission — «<договор> <проект> <юнит>» («… The Arthouse R21-0504»); C3 — «<договор> C3 Garden Residence Unit <юнит>»
 (PROJECTS_NAMED_WITH_UNIT); у остальных — «<договор> Unit <юнит>».
 Добавить проект — дописать в список.
+
+## Первая фраза MOU (03.12)
+
+Алина: «This Agreement is entered into on the Date <дата>», Agreement и дата жирные. Во всех 10 шаблонах MOU
+«is signed and entered on the Date» → «is entered into on the Date» (scripts/fix-intro-entered-into.mjs, обычным шрифтом;
+«Agreement» и {{agreement_date}} и так были жирные). Проверено по начертанию во всех десяти. Эталон offplan-v2-template.md обновлён.

@@ -63,7 +63,7 @@
 
 **Memorandum of Understanding (MOU)**
 
-This Agreement is signed and entered on the Date **{{agreement_date}}**
+This Agreement is entered into on the Date **{{agreement_date}}**
 
 ## BY AND BETWEEN:
 
