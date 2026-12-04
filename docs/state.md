@@ -952,3 +952,9 @@ NOBU Residences, Nouran Living, The Arthouse, The Row Saadiyat, The Source, Vida
 Алина: «has designated Mr(s). Name Surname» → «represented by Mr(s). Name Surname». Код: core.js buildPartyBlock (все MOU и
 Commission), config.js LUCKY_HOLDING.partyBlock (Commission C3), make-c3.mjs; в шаблонах фраза была только у C3 1/2 (блок
 LUCKY HOLDING) — заменена scripts/fix-poa-represented-by.mjs обычным шрифтом.
+
+## Commission Agreement: п.3 Governing Law and Jurisdiction (04.12)
+
+Алина (скриншот): «3. Governing Law and Jurisdiction», 3.1 (законы Абу-Даби и ОАЭ) и 3.2 (исключительная подсудность судам
+Абу-Даби). Оба шаблона CA (одно и два агентства) — scripts/fix-commission-governing-law.mjs: заголовок жирный, 3.1/3.2
+обычным шрифтом, как на скриншоте (раньше «Agreement» в этой фразе было жирным — по скриншоту убрано).
