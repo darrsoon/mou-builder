@@ -961,7 +961,7 @@ LUCKY HOLDING) — заменена scripts/fix-poa-represented-by.mjs обыч�
 
 ## C3: Admin Fee 2,625 с VAT (07.12)
 
-Алина: только шаблоны C3 Garden — «Admin Fee: AED 2,625 / (AED 2,500 + 5% VAT) to be paid by the Buyer to the Developer by Bank
+Алина: только шаблоны C3 Garden — «Admin Fee: AED 2,625 / (AED 2,500+VAT) to be paid by the Buyer to the Developer by Bank
 Transfer or Card». Сумма по умолчанию developerAdminFee 2,625 (config.js, оба C3); в скобках — {{developer_admin_fee_net}}
 = Admin Fee / 1,05 (core.js), пересчитывается, если сумму поменять в форме. Шаблоны C3 1/2 — scripts/fix-c3-admin-fee.mjs
-(вставки обычным шрифтом, «the Developer»). Проверено тестовым MOU C3 1: «AED 2,625 / (AED 2,500 + 5% VAT) …».
+(вставки обычным шрифтом, «the Developer»). Потом по просьбе Алины в скобках «(AED 2,500+VAT)» — без «5%» и пробелов.

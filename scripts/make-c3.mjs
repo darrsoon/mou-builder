@@ -73,7 +73,7 @@ const edits = [
   { find: "to be paid by the Seller to {{developer_legal_name}} upon request by Bank transfer or Card", within: "{{developer_admin_fee}}",
     replace: "to be paid by the Buyer to Developer by Bank Transfer or Card", bold: false,
     runs: [[18, 23, true], [27, 36, true], [40, 61, true]], noHighlight: [[0, 61]], note: "Admin Fee: платит Покупатель застройщику" },
-  // дальше — scripts/fix-c3-admin-fee.mjs: «(AED … + 5% VAT)» и «the Developer» (07.12.2026)
+  // дальше — scripts/fix-c3-admin-fee.mjs: «(AED …+VAT)» и «the Developer» (07.12.2026)
 ];
 edits.push({ find: "as per ADM valuation, whatever comes higher)", within: "{{adm_fee}}",
   replace: "as per ADM valuation (whatever comes higher)", note: "ADM Fee: скобка как в эталоне C3" });
