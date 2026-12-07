@@ -959,10 +959,11 @@ export default function HomePage() {
   const caKind = (slot) => (slot === 1 ? "Commission Agreement" : `Commission Agreement ${slot}`);
 
   // дата соглашения — дата создания, если её не выбрали вручную
+  // шаблон MOU — в соглашение тоже: по нему C3 берёт «C3 Garden - Unit N» и продавца LUCKY HOLDING (07.12.2026)
   function commissionBody(slot) {
-    if (slot === 1) return { ...form, caDate: form.caDate || todayFormValue() };
+    if (slot === 1) return { ...form, templateId, caDate: form.caDate || todayFormValue() };
     const caExtra = (form.caExtra || []).map((ca, i) => (i === slot - 2 ? { ...ca, caDate: ca.caDate || todayFormValue() } : ca));
-    return { ...form, caSlot: slot, caExtra };
+    return { ...form, templateId, caSlot: slot, caExtra };
   }
 
   async function createCommission(slot = 1) {

@@ -121,6 +121,9 @@ test("Commission: объект в первом абзаце — у C3 «C3 Garde
   assert.equal(buildCommission({ ...base, caAgencies: [PB] }).replacements.property_ref, "Manarat-B1-01-00");
   const c3ca = buildCommission({ ...base, unitNumber: "113", projectName: "C3 Garden Residence", templateId: c3.id, caAgencies: [PB] });
   assert.equal(c3ca.replacements.property_ref, "C3 Garden - Unit 113");
+  // без templateId (сайт его раньше не присылал) — C3 узнаём по проекту
+  const byProject = buildCommission({ ...base, unitNumber: "106", projectName: "C3 Garden Residence", caAgencies: [PB] });
+  assert.equal(byProject.replacements.property_ref, "C3 Garden - Unit 106");
   assert.equal(c3ca.title, "Commission Agreement C3 Garden Residence Unit 113");
   assert.equal(buildCommission({ ...base, caAgencies: [PB] }).title, "Commission Agreement Manarat Living Manarat-B1-01-00");
   const { buildDraftTitle } = await import("../lib/mou/core.js");

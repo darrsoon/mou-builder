@@ -965,3 +965,9 @@ LUCKY HOLDING) — заменена scripts/fix-poa-represented-by.mjs обыч�
 Transfer or Card». Сумма по умолчанию developerAdminFee 2,625 (config.js, оба C3); в скобках — {{developer_admin_fee_net}}
 = Admin Fee / 1,05 (core.js), пересчитывается, если сумму поменять в форме. Шаблоны C3 1/2 — scripts/fix-c3-admin-fee.mjs
 (вставки обычным шрифтом, «the Developer»). Потом по просьбе Алины в скобках «(AED 2,500+VAT)» — без «5%» и пробелов.
+
+## Commission C3: «C3 Garden - Unit N» терялся (07.12)
+
+Алина: в CA C3 вместо «C3 Garden - Unit 106» было просто «106». Причина: app/page.js commissionBody не передавал templateId
+выбранного шаблона MOU → caPropertyLabel и fixedSeller не находились. Исправлено: templateId идёт в /api/commission;
+плюс в commission.js mouTemplateFor — без templateId шаблон ищется по проекту (project в реестре), тест добавлен.
