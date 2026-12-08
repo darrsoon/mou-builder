@@ -971,3 +971,11 @@ Transfer or Card». Сумма по умолчанию developerAdminFee 2,625 (
 Алина: в CA C3 вместо «C3 Garden - Unit 106» было просто «106». Причина: app/page.js commissionBody не передавал templateId
 выбранного шаблона MOU → caPropertyLabel и fixedSeller не находились. Исправлено: templateId идёт в /api/commission;
 плюс в commission.js mouTemplateFor — без templateId шаблон ищется по проекту (project в реестре), тест добавлен.
+
+## Доп. сборы Aldar (Yas Golf Collection), предложение — ждём ответа Алины (08.12)
+
+Из SOA Aldar: Cancellation Fee AED 959 (Seller, Transfer Date, Card); ADM Registration Fee 2% of Original Price (Buyer,
+Manager's Cheque to Aldar Development LLC – OPC, Transfer Date; корректировка по оценке — при регистрации); Title Deed
+Administration Fee AED 925.75 (Buyer, Transfer Date, Card); Valuation — уже есть строка ADM Valuation Fee, сумма по
+умолчанию в №3/№4 — 1,043.75 (Алина подтвердила). Открыто: в какие шаблоны (№3/№4 или только Aldar) и заменяет ли
+ADM Registration Fee текущую строку ADM Fee. Ничего в шаблоны пока не внесено.
