@@ -1281,7 +1281,8 @@ export default function HomePage() {
             {!isCashToCash && <Field id="escrowAccountName" label="Escrow Account Name" tip={tips.escrowAccountName} value={form.escrowAccountName} onChange={patch} />}
             {(isMortgage || selectedTemplate?.offplanReadyFees) && !isReadyTemplate ? (
               <>
-                <AutoMoneyField id="admFee" label="ADM Fee (2% or ADM valuation)" tip={tips.admFee} value={form.admFee} autoValue={preview?.summary?.admFee} onChange={patch} placeholder="Посчитается автоматически" />
+                {/* №3/№4 ALDAR: строки ADM Fee в шаблоне нет — вместо неё ADM Registration Fee (Алина, 08.12.2026) */}
+                {!selectedTemplate?.aldarFees && <AutoMoneyField id="admFee" label="ADM Fee (2% or ADM valuation)" tip={tips.admFee} value={form.admFee} autoValue={preview?.summary?.admFee} onChange={patch} placeholder="Посчитается автоматически" />}
                 {!selectedTemplate?.noAdmElectronic && <AutoMoneyField id="admElectronicFee" label="ADM Electronic Fee" tip={tips.admElectronicFee} value={form.admElectronicFee} onChange={patch} />}
                 {/* подпись — как строка таблицы шаблона: в №7 «ADM Valuation Fee» (admValuationLabel в реестре) */}
                 {selectedTemplate?.aldarFees && (

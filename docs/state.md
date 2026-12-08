@@ -975,7 +975,7 @@ Transfer or Card». Сумма по умолчанию developerAdminFee 2,625 (
 ## №3/№4 Off-plan ready ALDAR — доп. сборы Aldar (сделано 08.12)
 
 Названия в списке: «3. Off-plan ready ALDAR — cash», «4. Off-plan ready ALDAR — mortgage» (docTitle не менялся).
-В PAYMENT TABLE обоих шаблонов после ADM Fee (оставлена — «Оставить обе») и перед ADM Valuation Fee добавлены строки
+В PAYMENT TABLE обоих шаблонов перед ADM Valuation Fee добавлены строки
 (scripts/add-aldar-fees.mjs, повтор безопасен):
 - Cancellation Fee: AED {{cancellation_fee}} / to be paid by the Seller on the Transfer Date by Card — по умолчанию 959;
 - ADM Registration Fee: AED {{adm_registration_fee}} / (2% of the Original Price; any valuation adjustment is payable upon
@@ -986,3 +986,6 @@ ADM Valuation Fee — 1,043.75 (было). Флаг реестра `aldarFees`; 
 titleDeedAdminFee. Бэкапы до правки: №3 `1aatSHRSe3f_Ohb5KTiQhGxhhas8-yi2_PBcvvNFQks0`,
 №4 `1Ga8rBrSP44pM-CZmTBCn1424W7N-Df95N_sIBxMhLPo`. Тестовые: №3 `1jMGEzqC7N55odaK_dwqMajC4aZSsRr7q2WKGRgLE7k8`,
 №4 `18j6SOQAvV2kYVsYlxnA2BpgLynrlU73My6OcL2NvQHk` — ждём проверки Алины.
+Потом (08.12) Алина: «в шаблонах 3 и 4 убери строчки ADM fee» — строка ADM Fee удалена (scripts/remove-aldar-adm-fee.mjs),
+поле ADM Fee в форме у №3/№4 скрыто. Бэкапы до удаления: №3 `15Hr7rtHcVySR_sRXtTWPO0vvGNBMMZj8_9wGSCLKAs8`,
+№4 `1wmGJkSvw5TefiMM3x8JkMOL9AMQkuhlMVqUMXuQ-cvo`. Тестовые после: №3 `15URbn1n0E1H4CDGW5VVCUFZ3n4NC2srw6cu3kxGu2to`, №4 `1mWgFMTUPakIlbUeIc3Teh6ixaVWQWDRU_adNaUSt_TY`.
