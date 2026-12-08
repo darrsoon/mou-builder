@@ -92,6 +92,9 @@ const initialForm = {
   admFee: "",
   admElectronicFee: "",
   admValuationFee: "",
+  cancellationFee: "",
+  admRegistrationFee: "",
+  titleDeedAdminFee: "",
   developerNocFee: "",
   communityNocFee: "",
   unitVerificationFee: "",
@@ -309,6 +312,9 @@ const tips = {
   propertyRented: "Объект сдан в аренду? От этого зависит статья о состоянии объекта: свободен на Transfer Date или продаётся с арендатором.",
   annualRent: "Годовая аренда по действующему договору. Сумма прописью в договоре пишется сама.",
   tenancyEndDate: "До какой даты действует договор аренды.",
+  cancellationFee: "Cancellation Fee из SOA Aldar — платит Seller в Transfer Date картой. По умолчанию 959.",
+  admRegistrationFee: "ADM Registration Fee — 2% от Original Price, платит Buyer в Aldar Development LLC – OPC менеджер-чеком. Считается сам, можно поменять.",
+  titleDeedAdminFee: "Title Deed Administration Fee из SOA Aldar — платит Buyer в Transfer Date картой. По умолчанию 925.75.",
   admValuationFee: "ADM Valuation Certificate — сертификат оценки ADREC. Сумма по умолчанию — из выбранного шаблона, можно поменять.",
   transferFeeLabel: "Название строки: Transfer Fee или NOC Fee.",
   titleDeedNumber: "Номер Title Deed (документа о праве собственности). В Off-plan (№1, №2) его нет — всегда N/A. В готовых объектах обязателен.",
@@ -504,7 +510,7 @@ function depositSectionStatus(form, side) {
   return makeSectionStatus(missing);
 }
 
-function buildSectionStatuses(form, reservationMode, reservationDays, isMortgage = false, isReadyTemplate = false, hasUnitVerification = false, hasSellerMortgage = false, titleDeedDefault = "", isC3 = false, noAdmElectronic = false, admValuationLabel = "ADM Valuation Certificate", offplanReadyFees = false) {
+function buildSectionStatuses(form, reservationMode, reservationDays, isMortgage = false, isReadyTemplate = false, hasUnitVerification = false, hasSellerMortgage = false, titleDeedDefault = "", isC3 = false, noAdmElectronic = false, admValuationLabel = "ADM Valuation Certificate", offplanReadyFees = false, aldarFees = false) {
   const isReady = String(form.unitStatus || "").toLowerCase() === "ready";
   const agreementMissing = missingFields(form, [
     ["agreementDate", "Agreement Date"],
@@ -550,6 +556,7 @@ function buildSectionStatuses(form, reservationMode, reservationDays, isMortgage
       // №7: строки ADM Electronic Fee в таблице нет
       ...(noAdmElectronic ? [] : [["admElectronicFee", "ADM Electronic Fee"]]),
       ["admValuationFee", admValuationLabel],
+      ...(aldarFees ? [["cancellationFee", "Cancellation Fee"], ["titleDeedAdminFee", "Title Deed Administration Fee"]] : []),
     );
   } else if (isReadyTemplate) {
     // суммы фиксированные и подставляются сами, но должны быть заполнены
@@ -711,7 +718,7 @@ export default function HomePage() {
   const fixedSeller = selectedTemplate?.fixedSeller || null;
   const sectionStatuses = useMemo(
     () => buildSectionStatuses(form, reservationMode, reservationDays, isMortgage, isReadyTemplate, hasUnitVerification, hasSellerMortgage, selectedTemplate?.defaults?.titleDeedNumber || "", isC3,
-      !!selectedTemplate?.noAdmElectronic, selectedTemplate?.admValuationLabel || "ADM Valuation Certificate", !!selectedTemplate?.offplanReadyFees),
+      !!selectedTemplate?.noAdmElectronic, selectedTemplate?.admValuationLabel || "ADM Valuation Certificate", !!selectedTemplate?.offplanReadyFees, !!selectedTemplate?.aldarFees),
     [form, reservationMode, reservationDays, isMortgage, isReadyTemplate, hasUnitVerification, hasSellerMortgage, selectedTemplate, isC3],
   );
 
@@ -1277,6 +1284,13 @@ export default function HomePage() {
                 <AutoMoneyField id="admFee" label="ADM Fee (2% or ADM valuation)" tip={tips.admFee} value={form.admFee} autoValue={preview?.summary?.admFee} onChange={patch} placeholder="Посчитается автоматически" />
                 {!selectedTemplate?.noAdmElectronic && <AutoMoneyField id="admElectronicFee" label="ADM Electronic Fee" tip={tips.admElectronicFee} value={form.admElectronicFee} onChange={patch} />}
                 {/* подпись — как строка таблицы шаблона: в №7 «ADM Valuation Fee» (admValuationLabel в реестре) */}
+                {selectedTemplate?.aldarFees && (
+                  <>
+                    <AutoMoneyField id="cancellationFee" label="Cancellation Fee" tip={tips.cancellationFee} value={form.cancellationFee} onChange={patch} />
+                    <AutoMoneyField id="admRegistrationFee" label="ADM Registration Fee (2% of Original Price)" tip={tips.admRegistrationFee} value={form.admRegistrationFee} autoValue={preview?.summary?.admRegistrationFee} onChange={patch} placeholder="Посчитается автоматически" />
+                    <AutoMoneyField id="titleDeedAdminFee" label="Title Deed Administration Fee" tip={tips.titleDeedAdminFee} value={form.titleDeedAdminFee} onChange={patch} />
+                  </>
+                )}
                 <AutoMoneyField id="admValuationFee" label={selectedTemplate?.admValuationLabel || "ADM Valuation Certificate"} tip={tips.admValuationFee} value={form.admValuationFee} onChange={patch} />
               </>
             ) : isReadyTemplate ? (

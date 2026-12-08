@@ -972,10 +972,17 @@ Transfer or Card». Сумма по умолчанию developerAdminFee 2,625 (
 выбранного шаблона MOU → caPropertyLabel и fixedSeller не находились. Исправлено: templateId идёт в /api/commission;
 плюс в commission.js mouTemplateFor — без templateId шаблон ищется по проекту (project в реестре), тест добавлен.
 
-## Доп. сборы Aldar (Yas Golf Collection), предложение — ждём ответа Алины (08.12)
+## №3/№4 Off-plan ready ALDAR — доп. сборы Aldar (сделано 08.12)
 
-Из SOA Aldar: Cancellation Fee AED 959 (Seller, Transfer Date, Card); ADM Registration Fee 2% of Original Price (Buyer,
-Manager's Cheque to Aldar Development LLC – OPC, Transfer Date; корректировка по оценке — при регистрации); Title Deed
-Administration Fee AED 925.75 (Buyer, Transfer Date, Card); Valuation — уже есть строка ADM Valuation Fee, сумма по
-умолчанию в №3/№4 — 1,043.75 (Алина подтвердила). Открыто: в какие шаблоны (№3/№4 или только Aldar) и заменяет ли
-ADM Registration Fee текущую строку ADM Fee. Ничего в шаблоны пока не внесено.
+Названия в списке: «3. Off-plan ready ALDAR — cash», «4. Off-plan ready ALDAR — mortgage» (docTitle не менялся).
+В PAYMENT TABLE обоих шаблонов после ADM Fee (оставлена — «Оставить обе») и перед ADM Valuation Fee добавлены строки
+(scripts/add-aldar-fees.mjs, повтор безопасен):
+- Cancellation Fee: AED {{cancellation_fee}} / to be paid by the Seller on the Transfer Date by Card — по умолчанию 959;
+- ADM Registration Fee: AED {{adm_registration_fee}} / (2% of the Original Price; any valuation adjustment is payable upon
+  title deed registration) to be paid by the Buyer to Aldar Development LLC – OPC on the Transfer Date by a Manager's Cheque
+  — считается 2% от Original Price (до филса), в форме можно переписать;
+- Title Deed Administration Fee: AED {{title_deed_admin_fee}} / … Buyer … by Card — по умолчанию 925.75.
+ADM Valuation Fee — 1,043.75 (было). Флаг реестра `aldarFees`; поля формы cancellationFee, admRegistrationFee,
+titleDeedAdminFee. Бэкапы до правки: №3 `1aatSHRSe3f_Ohb5KTiQhGxhhas8-yi2_PBcvvNFQks0`,
+№4 `1Ga8rBrSP44pM-CZmTBCn1424W7N-Df95N_sIBxMhLPo`. Тестовые: №3 `1jMGEzqC7N55odaK_dwqMajC4aZSsRr7q2WKGRgLE7k8`,
+№4 `18j6SOQAvV2kYVsYlxnA2BpgLynrlU73My6OcL2NvQHk` — ждём проверки Алины.

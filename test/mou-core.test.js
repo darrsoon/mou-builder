@@ -825,3 +825,20 @@ test("№8 Off-plan ready — cash: ADM Fee 2% без ADM Admin Fee, как в �
   const t1 = MOU_TEMPLATES.find((t) => t.label === "1. Off-plan — cash");
   assert.equal(calculate(normalizeForm(formForTemplate({ sellingPrice: "5,700,000", admAdminFee: "575" }, t1))).admFee, 114575);
 });
+
+test("№3/№4 ALDAR: в названии ALDAR, Cancellation Fee 959, ADM Registration Fee 2% от Original Price, Title Deed Admin 925.75", async () => {
+  const { MOU_TEMPLATES } = await import("../lib/mou/config.js");
+  const aldar = MOU_TEMPLATES.filter((t) => t.aldarFees);
+  assert.deepEqual(aldar.map((t) => t.label), ["3. Off-plan ready ALDAR — cash", "4. Off-plan ready ALDAR — mortgage"]);
+  for (const t of aldar) {
+    const data = normalizeForm(formForTemplate({ ...t.defaults, originalPrice: "4,633,849", sellingPrice: "5,000,000" }, t));
+    const r = buildReplacementsV2(data, calculate(data), {});
+    assert.equal(r.cancellation_fee, "959");
+    assert.equal(r.adm_registration_fee, "92,676.98");
+    assert.equal(r.title_deed_admin_fee, "925.75");
+    assert.equal(r.adm_valuation_fee, "1,043.75");
+    // ручное значение перекрывает 2%
+    const manual = normalizeForm(formForTemplate({ ...t.defaults, originalPrice: "4,633,849", admRegistrationFee: "90,000" }, t));
+    assert.equal(buildReplacementsV2(manual, calculate(manual), {}).adm_registration_fee, "90,000");
+  }
+});
